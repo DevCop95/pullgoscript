@@ -168,11 +168,16 @@ async function run(payload, opts) {
   new Function("document", "fetch", SRC)(document, fetch);
   await new Promise(r => setTimeout(r, 120));
 
-  const table = dom["dl-live"].children[0] || null;
+  // The table is mounted inside a .tw scroll container (docs/site.css sets
+  // overflow-x: auto on it), exactly like the static tables in the pages. The
+  // wrapper is what keeps the 64-char hash column from widening <body> past a
+  // phone viewport, so the test looks for it instead of assuming a bare table.
+  const mountBox = dom["dl-live"].children[0] || null;
+  const table = mountBox ? mountBox.children.find(c => c.tagName === "table") : null;
   const tbody = table ? table.children.find(c => c.tagName === "tbody") : null;
   const rows = tbody ? tbody.children : [];
   return {
-    table, rows, fetched,
+    table, mountBox, rows, fetched,
     fallbackHidden: dom["dl-fallback"].hidden,
     status: dom["dl-status"].textContent,
     caption: table && table.children[0] ? table.children[0].textContent : "",
@@ -229,6 +234,10 @@ async function loadLive() {
   eq("every asset in the release gets a row", a.rows.length, assetNames.length);
   eq("fallback list is hidden once the live table renders", a.fallbackHidden, true);
   eq("no href outside the download path", violations.length, 0);
+  // Overflow guard: the live table must land inside the .tw scroll container.
+  // Without it the table measured 444px wide in a 390px phone viewport, which
+  // widened <body> to 462px and made every page scroll sideways.
+  eq("live table is mounted inside the .tw scroll container", a.mountBox && a.mountBox.className, "tw");
   assert.ok(a.caption.indexOf(release.tag_name) !== -1, "caption must name the tag");
   ok("caption names the release", a.caption);
 

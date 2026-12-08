@@ -110,8 +110,14 @@
     });
     table.appendChild(tbody);
 
+    // The static tables ship inside .tw (overflow-x: auto). Without the same
+    // wrapper this one widens <body> past the viewport on a phone — a 64-char
+    // hash plus a 35-char filename do not fit 390px — and the whole page
+    // scrolls sideways. Scroll the table, not the page.
+    var wrap = el("div", null, "tw");
+    wrap.appendChild(table);
     while (mount.firstChild) mount.removeChild(mount.firstChild);
-    mount.appendChild(table);
+    mount.appendChild(wrap);
     if (fallback) fallback.hidden = true;
 
     status.textContent = withHash === assets.length
