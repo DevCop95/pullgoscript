@@ -7,7 +7,7 @@
 </p>
 
 [![CI](https://github.com/DevCop95/pullgoscript/actions/workflows/ci.yml/badge.svg)](https://github.com/DevCop95/pullgoscript/actions/workflows/ci.yml)
-![Go](https://img.shields.io/badge/Go-1.26.9+-00ADD8?style=flat&logo=go&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.26.11+-00ADD8?style=flat&logo=go&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-lightgrey?style=flat)
 ![Version](https://img.shields.io/badge/version-2.0.2-00a2ed?style=flat)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat)
